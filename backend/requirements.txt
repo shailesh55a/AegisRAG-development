@@ -1,0 +1,40 @@
+# API and Backend
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+python-multipart
+python-dotenv
+
+# RAG and AI Workflow
+llama-index-core
+llama-index-readers-file
+langgraph
+langchain-core
+langchain-ollama
+
+# Embeddings and Retrieval
+fastembed
+qdrant-client
+rank-bm25
+sentence-transformers
+
+# Cache
+redis
+
+# Document Processing
+pypdf
+python-docx
+beautifulsoup4
+
+# Monitoring and Logging
+langfuse
+structlog
+
+# HTTP and Reliability
+httpx
+tenacity
+
+# Testing
+pytest
+pytest-asyncio
