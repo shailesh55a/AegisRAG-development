@@ -3,6 +3,8 @@ from fastapi.middleware.cors import CORSMiddleware
 
 # CORS middleware helps configure which frontend origins can access your API
 
+from app.core.config import settings
+# 
 app = FastAPI(
     title="AegisRAG API",
     description="AI-powered Hybrid RAG and Evaluation Engine",
@@ -29,23 +31,23 @@ app.add_middleware(
 
 @app.get("/")
 def home():
-    return { "message": "Welcome to AegisRAG API",
+    return { "message": f"Welcome to {settings.APP_NAME} API",
              "status" : "running",
-             "version" : "1.0.0" 
+             "version" : settings.APP_VERSION, 
     }
 
 @app.get("/health")
 def health_check():
     return {
         "status": "healthy",
-        "service": "AegisRAG"
+        "service": settings.APP_NAME,
     }
 
-@app.get("/api/v1/info")
-def get_info():
+@app.get("/api/v1/config-check")
+def config_check():
     return {
-        "project": "AegisRAG",
-        "type": "Hybrid RAG Platform",
+        "project": settings.APP_NAME,
+        "llm_provider": settings.LLM_PROVIDER,
+        "embedding_model": settings.EMBEDDING_MODEL,
         "developer": "shailesh bahirat",
-        "status": "Development"
     }

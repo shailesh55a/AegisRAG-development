@@ -38,3 +38,7 @@ tenacity
 # Testing
 pytest
 pytest-asyncio
+
+# llm
+langchain-groq 
+langchain-ollama

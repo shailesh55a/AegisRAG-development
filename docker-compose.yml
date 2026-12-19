@@ -1,0 +1,65 @@
+services:
+  # 1 FASTAPI BACKEND
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+
+    container_name: aegisrag-backend
+
+    ports:
+      - "8000:8000"
+
+    # Load environment variables
+    env_file:
+      - ./backend/.env
+
+    # Docker internal service URLs
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      REDIS_URL: redis://redis:6379
+
+    # Start database services first
+    depends_on:
+      - qdrant
+      - redis
+
+    restart: unless-stopped
+
+  # 2 QDRANT VECTOR DATABASE
+  qdrant:
+    image: qdrant/qdrant:latest
+
+    container_name: aegisrag-qdrant
+
+    ports:
+      - "6333:6333"
+
+    # Persistent vector database storage
+    volumes:
+      - qdrant_storage:/qdrant/storage
+
+    restart: unless-stopped
+
+  # 3 REDIS CACHE
+  redis:
+    image: redis:7-alpine
+
+    container_name: aegisrag-redis
+
+    ports:
+      - "6379:6379"
+
+    # Persistent Redis cache storage
+    volumes:
+      - redis_storage:/data
+
+    # Enable Redis data persistence
+    command: redis-server --appendonly yes
+
+    restart: unless-stopped
+
+# 4 PERSISTENT DOCKER VOLUMES
+volumes:
+  qdrant_storage:
+  redis_storage:
