@@ -5,19 +5,27 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
 
     # Application settings
-    APP_NAME: str = "AgisRag"
-    APP_VERSION: str = "0.1.0"
+    APP_NAME: str = "AgisRAG"
+    APP_VERSION: str = "1.0.0"
     DEBUG: bool = True
 
     # API settings
     API_V1_PREFIX: str = "/api/v1"
 
-    # Database settings
-    QDRANT_URL: str = "http://localhost:6333"
-    QDRANT_API_KEY: str = ""
+    # VECTOR DATABASE CONFIGURATION
+    VECTOR_DB: str = "chroma"
+    CHROMA_PERSIST_DIRECTORY: str = "./data/chroma"
 
     # Redis settings
-    REDIS_HOST: str = "redis://localhost:6379"
+    REDIS_URL: str = "redis://localhost:6379"
+
+    # LLM provider settings
+    LLM_PROVIDER: str = "groq"
+
+    # Groq configuration
+    GROQ_API_KEY: str = ""
+    GROQ_MODEL: str = "openai/gpt-oss-120b"
+
 
     # LLM settings
     LLM_PROVIDER: str = "ollama"
@@ -26,6 +34,11 @@ class Settings(BaseSettings):
 
     # Embedding settings
     EMBEDDING_MODEL: str = "BAAI/bge-small-en-v1.5"
+
+    # Langfuse observability settings
+    LANGFUSE_PUBLIC_KEY: str = ""
+    LANGFUSE_SECRET_KEY: str = ""
+    LANGFUSE_BASE_URL: str = "https://cloud.langfuse.com"
 
     # Environment configuration
     model_config = SettingsConfigDict(

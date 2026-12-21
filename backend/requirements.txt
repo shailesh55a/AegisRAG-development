@@ -15,7 +15,6 @@ langchain-ollama
 
 # Embeddings and Retrieval
 fastembed
-qdrant-client
 rank-bm25
 sentence-transformers
 
@@ -41,4 +40,13 @@ pytest-asyncio
 
 # llm
 langchain-groq 
+langchain-ollama
+
+### VECTOR DATABASE
+chromadb
+
+# monitoring
+langfuse
+langchain-core
+langchain-groq
 langchain-ollama
